@@ -14,7 +14,7 @@ Pick a fictional record, cue it on a browser turntable, and walk through buying 
       Elevator in space
     </td>
     <td align="center" width="33%">
-      <img src="assets/sax.webp" width="220" alt="Gold record sleeve with a saxophone"><br>
+      <img src="assets/smooth-jazz-cover.webp" width="220" alt="Gold record sleeve with a saxophone"><br>
       <strong>Smooth Jazz, Rough Deploy</strong><br>
       Production incident with saxophone
     </td>

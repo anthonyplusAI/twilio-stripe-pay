@@ -1,5 +1,5 @@
 import { nextStage } from './stage.mjs';
-import { mountDeck } from './deck.mjs';
+import { mountDeck } from './deck.mjs?v=2';
 
 const tracks = [
   {
@@ -13,6 +13,7 @@ const tracks = [
   },
   {
     id: 'sax',
+    artwork: 'smooth-jazz-cover.webp',
     vinyl: '#a24a26',
     groove: '#e1a257',
     title: 'Smooth Jazz, Rough Deploy',
@@ -53,7 +54,7 @@ let discountAsked = false;
 let audioError = false;
 
 function cover(track) {
-  return `./assets/${track.id}.webp`;
+  return `./assets/${track.artwork ?? `${track.id}.webp`}`;
 }
 
 function renderTracks() {
@@ -122,7 +123,7 @@ function selectTrack(id) {
   const track = tracks.find((item) => item.id === id);
   if (!track) return;
   selected = track;
-  turntable.setTrack(track);
+  turntable.setTrack(track, cover(track));
   for (const button of $('track-options').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.track === track.id));
   }
@@ -224,7 +225,7 @@ $('advance').addEventListener('click', async () => {
   }
   try {
     audioError = false;
-    const source = new URL(`./assets/${rehearsalTrack.id}-preview.mp3`, location.href).href;
+    const source = new URL(`./assets/${rehearsalTrack.id}-full.mp3`, location.href).href;
     if (receiptPlayer.src !== source) receiptPlayer.src = source;
     await receiptPlayer.play();
     if (!rehearsal.open) receiptPlayer.pause();

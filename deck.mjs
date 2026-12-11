@@ -68,7 +68,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     if (!time.hidden) time.textContent = `${format(player.currentTime)} / ${format(player.duration)}`;
   }
 
-  function setTrack(track) {
+  function setTrack(track, artwork) {
     if (liveTrack === track) {
       player.currentTime = 0;
       return;
@@ -81,7 +81,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     if (mediaUrl) URL.revokeObjectURL(mediaUrl);
     mediaUrl = undefined;
     // A local blob is seekable even on static servers without byte ranges.
-    const loading = fetch(`./assets/${track.id}-preview.mp3`).then(async (response) => {
+    const loading = fetch(`./assets/${track.id}-preview.mp3`, { cache: 'no-cache' }).then(async (response) => {
       if (!response.ok) throw new Error('Missing preview');
       const blob = await response.blob();
       if (mediaJob === loading) {
@@ -93,7 +93,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     mediaJob = loading;
     disc.style.setProperty('--vinyl', track.vinyl);
     disc.style.setProperty('--groove', track.groove);
-    disc.querySelector('img').src = `./assets/${track.id}.webp`;
+    disc.querySelector('img').src = artwork;
     rotation = 0;
     bufferJob = undefined;
     playError = false;

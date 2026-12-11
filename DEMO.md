@@ -6,7 +6,7 @@
 
 The demo is **Hold Music Records**, a tiny shop that sells $3 digital tracks that sound like the things you usually try to escape while on hold. The room picks the track. You start by text, call the AI shop clerk, pay with a test card on the phone keypad, and get a text receipt. The projected storefront shows the same order as the phone.
 
-**Current build:** The storefront, turntable, seven-second previews, cart, and checkout rehearsal work locally. The real SMS, AI call, and Stripe test charge are planned. Until those integrations are working end to end, use the rehearsal below and describe the architecture as the intended live flow.
+**Current build:** The storefront, turntable, 15-second previews, cart, and checkout rehearsal with full tracks work locally. The real SMS, AI call, and Stripe test charge are planned. Until those integrations are working end to end, use the rehearsal below and describe the architecture as the intended live flow.
 
 ## 20-minute run of show
 

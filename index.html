@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1ece0">
   <title>Hold Music Records</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
   <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./app.mjs?v=2"></script>
 </head>
 <body>
   <div class="shell">
@@ -42,7 +43,7 @@
                   aria-label="Vinyl record. Arrow keys scratch, Delete ejects."
                   aria-describedby="deck-instructions">
                   <span class="disc-label">
-                    <img id="deck-label" src="./assets/sax.webp" alt="" draggable="false" width="120" height="120">
+                    <img id="deck-label" src="./assets/smooth-jazz-cover.webp" alt="" draggable="false" width="120" height="120">
                   </span>
                 </button>
                 <span class="spindle" aria-hidden="true"></span>
@@ -94,7 +95,7 @@
     <p id="empty-cart">Your cart is empty. Pick a record to get started.</p>
     <div id="cart-order" hidden>
       <div class="order-summary cart-item">
-        <img id="buy-cover" src="./assets/sax.webp" alt="">
+        <img id="buy-cover" src="./assets/smooth-jazz-cover.webp" alt="">
         <div><strong id="buy-track"></strong><button class="quiet remove-item" id="remove-item" type="button">Remove</button></div>
         <strong>$3.00</strong>
       </div>
@@ -112,7 +113,7 @@
     <div class="rehearsal-bar"><span id="stage-count"></span><button class="quiet" id="reset" type="button">Reset sequence</button></div>
     <ol class="progress" aria-label="Order progress" id="progress"></ol>
     <div class="stage-content" id="stage-content" aria-live="polite" aria-atomic="true"></div>
-    <div class="order-summary"><img id="order-cover" src="./assets/sax.webp" alt=""><strong id="order-title"></strong><strong>$3.00</strong></div>
+    <div class="order-summary"><img id="order-cover" src="./assets/smooth-jazz-cover.webp" alt=""><strong id="order-title"></strong><strong>$3.00</strong></div>
     <div class="checkout-actions">
       <button class="primary" id="advance" type="button"></button>
       <button class="quiet secondary" id="cancel" type="button" hidden>Press * to cancel</button>
