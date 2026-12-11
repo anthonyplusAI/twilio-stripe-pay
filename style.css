@@ -190,9 +190,36 @@ button:focus-visible, a:focus-visible { outline: 3px solid #916238; outline-offs
 .remove-item { text-decoration: underline; text-underline-offset: 3px; font-size: 12px; }
 .cart-total { display: flex; justify-content: space-between; margin: 17px 0 13px; font-size: 15px; }
 .cart-checkout { width: 100%; }
-.cart-note { margin: 7px 0 0; text-align: center; }
 .checkout-actions { display: grid; gap: 5px; margin-top: 13px; }
 .secondary { text-decoration: underline; text-underline-offset: 3px; }
+
+.phone-checkout { width: min(calc(100% - 28px), 790px); padding: clamp(18px, 3vw, 30px); }
+.phone-checkout .dialog-header { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.phone-checkout-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(18px, 3.7vw, 44px); padding: 23px 0 20px; }
+.phone-checkout-body h3 { margin: 0; font: 400 31px/.96 var(--serif); }
+.checkout-contact > p { margin: 9px 0 15px; }
+.checkout-message { border: 1px solid var(--rule); border-radius: 5px; padding: 11px 13px 9px; background: #f1ebdc; }
+.checkout-message > span { font-size: 11px; font-weight: 800; color: var(--muted); }
+.checkout-message p { margin: 5px 0 4px; color: var(--ink); font-weight: 600; }
+.checkout-message button { text-decoration: underline; text-underline-offset: 3px; }
+.checkout-contact > .checkout-copy-status { margin: 5px 0; font-size: 12px; }
+.checkout-contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; }
+.checkout-contact-actions:not(:has(> :not([hidden]))) { display: none; }
+.checkout-contact-actions > :not([hidden]) { margin-top: 12px; }
+.checkout-sms { display: inline-flex; text-decoration: none; }
+.checkout-contact-actions > span { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.checkout-retry { text-decoration: underline; text-underline-offset: 3px; }
+.checkout-order { padding: 16px; border-radius: 6px; background: #f1ebdc; }
+.checkout-order .order-summary { padding-block: 10px; border-top: 0; align-items: flex-start; }
+.checkout-order .order-summary img { width: 50px; }
+.checkout-order .order-summary > div { display: grid; gap: 5px; }
+.checkout-order .order-summary strong { white-space: normal; margin: 0; }
+.checkout-order .order-summary span { color: var(--muted); font-size: 12px; }
+.checkout-total { margin: 12px 0 10px; font-size: 16px; }
+.checkout-order p { margin: 0; font-size: 12px; }
+.checkout-status { padding: 9px 12px; border: 1px solid var(--rule); border-radius: 5px; font-size: 13px; color: var(--muted); }
+.checkout-status[data-state=paid] { background: #e4ecd7; border-color: #9ead8b; color: var(--green); }
+.checkout-status[data-state=payment_pending] { background: #f0ead3; }
 
 .now-playing {
   position: fixed;
@@ -249,6 +276,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #916238; outline-offs
   .deck-caption { padding-top: 15px; }
   .track-meta { flex-direction: column; }
   body:has(> .now-playing:not([hidden])) .footer { padding-bottom: 118px; }
+}
+
+@media (max-width: 560px) {
+  .phone-checkout-body { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 390px) {

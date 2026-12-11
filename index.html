@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f1ece0">
   <title>Hold Music Records</title>
   <link rel="icon" href="./assets/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script type="module" src="./app.mjs?v=5"></script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script type="module" src="./app.mjs?v=6"></script>
 </head>
 <body>
   <div class="shell">
@@ -101,9 +101,46 @@
         <strong>$3.00</strong>
       </div>
       <div class="cart-total"><span>Subtotal</span><strong>$3.00</strong></div>
-      <button class="primary cart-checkout" id="buy-rehearsal" type="button">Continue to phone checkout</button>
-      <p class="cart-note">Simulated checkout</p>
+      <button class="primary cart-checkout" id="open-checkout" type="button">Continue to phone checkout</button>
     </div>
+  </dialog>
+
+  <dialog class="dialog phone-checkout" id="phone-checkout" aria-labelledby="phone-checkout-title">
+    <div class="dialog-header">
+      <h2 id="phone-checkout-title">Phone checkout</h2>
+      <button class="close-dialog" type="button" data-close aria-label="Close phone checkout">×</button>
+    </div>
+    <div class="phone-checkout-body">
+      <section class="checkout-contact" aria-labelledby="checkout-contact-title">
+        <h3 id="checkout-contact-title">Text the record shop</h3>
+        <p>The clerk will reply with a number to call and a pairing code.</p>
+        <div class="checkout-message">
+          <span>Your message</span>
+          <p id="checkout-message"></p>
+          <button class="quiet" id="copy-checkout-message" type="button">Copy text</button>
+        </div>
+        <p id="checkout-copy-status" class="checkout-copy-status" role="status" hidden></p>
+        <div class="checkout-contact-actions">
+          <a class="primary checkout-sms" id="checkout-sms" hidden>Open Messages</a>
+          <a class="primary checkout-sms" id="checkout-listen" hidden>Listen to your track</a>
+          <span id="checkout-number" hidden></span>
+          <button class="quiet checkout-retry" id="checkout-retry" type="button" hidden>Try again</button>
+        </div>
+      </section>
+      <section class="checkout-order" aria-labelledby="checkout-order-title">
+        <h3 id="checkout-order-title">Order summary</h3>
+        <div class="order-summary">
+          <img id="checkout-cover" src="./assets/smooth-jazz-cover.webp" alt="">
+          <div>
+            <strong id="checkout-record"></strong>
+            <span>Digital track</span>
+          </div>
+        </div>
+        <div class="cart-total checkout-total"><span>Total</span><strong>$3.00</strong></div>
+        <p>Pay on your phone keypad. Your receipt and listening link arrive by text.</p>
+      </section>
+    </div>
+    <div class="checkout-status" id="checkout-status" role="status" aria-atomic="true"></div>
   </dialog>
 
   <dialog class="dialog rehearsal" id="rehearsal" aria-labelledby="checkout-title">

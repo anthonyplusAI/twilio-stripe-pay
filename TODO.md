@@ -14,6 +14,9 @@ The storefront, cart, turntable audio, and checkout rehearsal run locally. The l
 ## 2. Make the demo reliable
 
 - [ ] Connect the projected storefront to server order updates. Verify the chosen track, checkout progress, and paid state stay in sync after a refresh or reconnect.
+- [ ] Implement the customer checkout screen’s API.
+  - `POST /api/checkout` accepts `{ trackId, requestId }`. Validate the record and reuse the order for the same request ID. Return `{ id, phoneNumber, message, status }` with an opaque order ID, the E.164 shop number, and a text message the backend can match to that order.
+  - `GET /api/checkout/{id}` returns `{ status, listenUrl? }`. Use `awaiting_text`, `text_connected`, `call_connected`, `payment_pending`, `canceled`, `payment_failed`, or `paid`. Return a same-origin listening link only for confirmed payment.
 - [ ] Verify Twilio webhook signatures and correlate callbacks to the expected call and payment attempt. Keep card details outside the AI, transcripts, browser, and app logs.
 - [ ] Make payment completion, unlock, and receipt handling safe to repeat. Exercise duplicate callbacks and ensure an uncertain payment result gets resolved before another attempt.
 - [ ] Test success, cancel with `*`, retry, hang-up, and a processor decline. Confirm the cart survives cancellation, the track stays locked until a confirmed success, and a retry produces only one successful charge.

@@ -1,5 +1,6 @@
 import { nextStage } from './stage.mjs';
 import { mountDeck } from './deck.mjs?v=5';
+import { mountCheckout } from './checkout.mjs';
 
 const tracks = [
   {
@@ -106,6 +107,7 @@ function renderStatus() {
 const receiptPlayer = new Audio();
 const rehearsal = $('rehearsal');
 const buyDialog = $('buy-dialog');
+const phoneCheckout = mountCheckout($('phone-checkout'));
 const nowPlaying = $('now-playing');
 const dismissNowPlaying = $('now-playing-dismiss');
 const playbackProgress = $('now-playing-progress');
@@ -259,10 +261,10 @@ $('remove-item').addEventListener('click', () => {
   buyDialog.querySelector('[data-close]').focus();
 });
 $('open-rehearsal').addEventListener('click', () => openRehearsal(selected));
-$('buy-rehearsal').addEventListener('click', () => {
+$('open-checkout').addEventListener('click', () => {
   if (!cartTrack) return;
   buyDialog.close();
-  openRehearsal(cartTrack);
+  phoneCheckout.open(cartTrack, cover(cartTrack));
 });
 for (const close of document.querySelectorAll('[data-close]')) {
   close.addEventListener('click', () => close.closest('dialog').close());
