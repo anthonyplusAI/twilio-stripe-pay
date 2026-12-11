@@ -3,7 +3,7 @@ const wrapDegrees = (value) => ((value + 540) % 360) - 180;
 
 const spinUpMs = 650;
 
-export function mountDeck({ player, deck, platter, disc, play, needle, help, status, time, onSelect }) {
+export function mountDeck({ player, deck, lid, controls, platter, disc, play, needle, status, time, onSelect, onPlaybackChange }) {
   let liveTrack;
   let motorSince;
   let needleDown = false;
@@ -45,15 +45,9 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     play.setAttribute('aria-pressed', String(running));
     needle.setAttribute('aria-label', needleDown ? 'Lift needle' : 'Move needle onto record');
     needle.disabled = !liveTrack;
-    const hint = !liveTrack ? 'Drag a record from its sleeve onto the platter.'
-      : playError ? 'Preview unavailable. Lift and lower the needle to retry.'
-      : needleDown && running ? 'Drag the vinyl to scratch. Pull it off the platter to eject.'
-      : needleDown ? 'The needle is down. Start the motor to play.'
-      : running ? 'Drag the needle onto the record to hear the preview.'
-      : '';
-    help.textContent = hint;
-    help.hidden = !hint;
-    status.textContent = !liveTrack ? 'Platter empty' : player.paused ? `${liveTrack.title} loaded` : `Playing ${liveTrack.title}`;
+    status.textContent = playError ? 'Preview unavailable. Lift and lower the needle to retry.'
+      : !liveTrack ? 'Platter empty' : player.paused ? `${liveTrack.title} loaded` : `Playing ${liveTrack.title}`;
+    onPlaybackChange(liveTrack, Boolean(liveTrack && running && needleDown && (!player.paused || scratch?.wasPlaying)));
     if (spinning && !frame) frame = requestAnimationFrame(spin);
     if (!spinning && frame) {
       cancelAnimationFrame(frame);
@@ -62,13 +56,20 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     }
   }
 
+  lid.addEventListener('click', () => {
+    deck.dataset.coverOpen = 'true';
+    controls.inert = false;
+    lid.disabled = true;
+    play.focus({ preventScroll: true });
+  }, { once: true });
+
   function updateTime() {
     time.hidden = !Number.isFinite(player.duration);
     const format = (seconds) => `0:${String(Math.floor(seconds)).padStart(2, '0')}`;
     if (!time.hidden) time.textContent = `${format(player.currentTime)} / ${format(player.duration)}`;
   }
 
-  function setTrack(track, artwork) {
+  function setTrack(track, artwork, preview) {
     if (liveTrack === track) {
       player.currentTime = 0;
       return;
@@ -81,7 +82,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     if (mediaUrl) URL.revokeObjectURL(mediaUrl);
     mediaUrl = undefined;
     // A local blob is seekable even on static servers without byte ranges.
-    const loading = fetch(`./assets/${track.id}-preview.mp3`, { cache: 'no-cache' }).then(async (response) => {
+    const loading = fetch(preview, { cache: 'no-cache' }).then(async (response) => {
       if (!response.ok) throw new Error('Missing preview');
       const blob = await response.blob();
       if (mediaJob === loading) {
@@ -261,6 +262,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
       angle: angle(event),
       time: event.timeStamp,
       position: player.currentTime,
+      wasPlaying: !player.paused,
     };
     pauseAudio();
     disc.setPointerCapture(event.pointerId);
@@ -307,7 +309,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
 
   function endScratch(event) {
     if (event.pointerId !== scratch?.id) return;
-    const { lifted } = scratch;
+    const { lifted, wasPlaying } = scratch;
     scratch = undefined;
     deck.dataset.scratching = 'false';
     deck.dataset.lifting = 'false';
@@ -316,7 +318,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
       if (event.type === 'pointerup' && !isOnPlatter(event)) unload(lifted);
       else lifted.ghost.remove();
     }
-    updateControls();
+    if (!wasPlaying || lifted || !needleDown || motorSince === undefined) updateControls();
     schedulePlayback();
   }
 
@@ -450,7 +452,7 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     shelf = element;
     shelf.addEventListener('pointerdown', (event) => {
       const art = event.target.closest('.record-art');
-      if (!art || !event.isPrimary || event.button !== 0 || drag) return;
+      if (controls.inert || !art || !event.isPrimary || event.button !== 0 || drag) return;
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY, card: art.closest('[data-track]') };
     });
 
@@ -496,6 +498,11 @@ export function mountDeck({ player, deck, platter, disc, play, needle, help, sta
     shelf.addEventListener('click', (event) => {
       const card = event.target.closest('[data-track]');
       if (!card || skipClick) return;
+      if (controls.inert) {
+        lid.scrollIntoView({ block: 'nearest' });
+        lid.focus({ preventScroll: true });
+        return;
+      }
       cueRecord(card);
     });
   }

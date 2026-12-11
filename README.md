@@ -38,7 +38,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Open [localhost:4173](http://127.0.0.1:4173/). The storefront runs in your browser with bundled audio and artwork. The phone checkout, SMS receipt, and Stripe charge are simulated in this version.
 
-1. **Cue a record.** Drag a record from its sleeve onto the platter, or click its sleeve.
+1. **Cue a record.** Click the dust cover to lift it. Drag a record from its sleeve onto the platter, or click its sleeve.
 2. **Play.** Press the round motor button and drag the needle onto the record. The audio starts once the platter has spun up and the needle is down.
 3. **Scratch or eject.** Drag the vinyl around the spindle to scratch. Pull it off the platter to eject it.
 4. **Rehearse checkout.** Add the selected record to the cart and continue to phone checkout, or open **Rehearsal mode** in the footer. Step through pairing, the AI call, payment, and the receipt. Press `*` during the simulated payment to try the cancellation and retry path.

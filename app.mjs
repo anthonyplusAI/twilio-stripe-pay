@@ -1,5 +1,5 @@
 import { nextStage } from './stage.mjs';
-import { mountDeck } from './deck.mjs?v=2';
+import { mountDeck } from './deck.mjs?v=5';
 
 const tracks = [
   {
@@ -23,6 +23,7 @@ const tracks = [
   },
   {
     id: 'printer',
+    audio: 'feed-tray-waltz',
     vinyl: '#435b44',
     groove: '#89a77d',
     title: 'PC Load Feelings',
@@ -105,25 +106,80 @@ function renderStatus() {
 const receiptPlayer = new Audio();
 const rehearsal = $('rehearsal');
 const buyDialog = $('buy-dialog');
+const nowPlaying = $('now-playing');
+const dismissNowPlaying = $('now-playing-dismiss');
+const playbackProgress = $('now-playing-progress');
+const playbackTime = $('now-playing-time');
+let activePlayback;
+
+function timecode(seconds) {
+  const rounded = Math.floor(seconds);
+  return `${Math.floor(rounded / 60)}:${String(rounded % 60).padStart(2, '0')}`;
+}
+
+function updatePlaybackProgress() {
+  if (!activePlayback || nowPlaying.hidden) return;
+  const { currentTime, duration } = activePlayback.audio;
+  const hasDuration = Number.isFinite(duration) && duration > 0;
+  playbackProgress.max = hasDuration ? duration : 1;
+  playbackProgress.value = hasDuration ? currentTime : 0;
+  playbackTime.textContent = hasDuration ? `${timecode(currentTime)} / ${timecode(duration)}` : timecode(currentTime);
+}
+
+function hideNowPlaying() {
+  if (document.activeElement === dismissNowPlaying && activePlayback) {
+    $(activePlayback.audio === player ? 'play' : 'advance').focus({ preventScroll: true });
+  }
+  nowPlaying.hidden = true;
+}
+
+function syncNowPlaying(audio, track, active) {
+  if (!active) {
+    if (activePlayback?.audio === audio) {
+      hideNowPlaying();
+      activePlayback = undefined;
+    }
+    return;
+  }
+  if (activePlayback?.audio === audio && activePlayback.track === track) return;
+
+  const isPreview = audio === player;
+  activePlayback = { audio, track };
+  $('now-playing-cover').src = cover(track);
+  $('now-playing-title').textContent = track.title;
+  $('now-playing-kind').textContent = isPreview ? 'Turntable preview' : 'Full track';
+  (isPreview ? document.body : rehearsal).append(nowPlaying);
+  nowPlaying.hidden = false;
+  updatePlaybackProgress();
+}
+
+dismissNowPlaying.addEventListener('click', hideNowPlaying);
+for (const audio of [player, receiptPlayer]) {
+  for (const event of ['timeupdate', 'durationchange', 'seeked']) {
+    audio.addEventListener(event, updatePlaybackProgress);
+  }
+}
 
 const turntable = mountDeck({
   player,
   deck: $('deck'),
+  lid: $('dust-cover'),
+  controls: $('deck-plate'),
   platter: $('platter'),
   disc: $('deck-disc'),
   needle: $('needle'),
   play: $('play'),
-  help: $('deck-help'),
   status: $('deck-state'),
   time: $('preview-time'),
   onSelect: selectTrack,
+  onPlaybackChange: (track, active) => syncNowPlaying(player, track, active),
 });
 
 function selectTrack(id) {
   const track = tracks.find((item) => item.id === id);
   if (!track) return;
   selected = track;
-  turntable.setTrack(track, cover(track));
+  turntable.setTrack(track, cover(track), `./assets/${track.audio ?? track.id}-preview.mp3`);
   for (const button of $('track-options').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.track === track.id));
   }
@@ -225,7 +281,7 @@ $('advance').addEventListener('click', async () => {
   }
   try {
     audioError = false;
-    const source = new URL(`./assets/${rehearsalTrack.id}-full.mp3`, location.href).href;
+    const source = new URL(`./assets/${rehearsalTrack.audio ?? rehearsalTrack.id}-full.mp3`, location.href).href;
     if (receiptPlayer.src !== source) receiptPlayer.src = source;
     await receiptPlayer.play();
     if (!rehearsal.open) receiptPlayer.pause();
@@ -256,6 +312,7 @@ rehearsal.addEventListener('keydown', (event) => {
 for (const event of ['play', 'pause', 'ended']) {
   receiptPlayer.addEventListener(event, () => {
     if (stage === 'receipt') $('advance').textContent = receiptPlayer.paused ? 'Play your track' : 'Pause track';
+    syncNowPlaying(receiptPlayer, rehearsalTrack, stage === 'receipt' && rehearsal.open && !receiptPlayer.paused && !receiptPlayer.ended);
   });
 }
 

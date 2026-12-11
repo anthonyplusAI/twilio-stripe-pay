@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f1ece0">
   <title>Hold Music Records</title>
   <link rel="icon" href="./assets/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.mjs?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./app.mjs?v=5"></script>
 </head>
 <body>
   <div class="shell">
@@ -33,10 +33,12 @@
 
         <div class="deck-wrap">
           <div class="deck" id="deck" aria-label="Record player">
-            <div class="dust-cover" aria-hidden="true"><span class="cover-pane"></span><span class="cover-rim"></span></div>
+            <button class="dust-cover" id="dust-cover" type="button" aria-label="Lift dust cover" title="Lift dust cover">
+              <span class="cover-grip" aria-hidden="true"></span>
+            </button>
             <span class="hinge hinge-left" aria-hidden="true"></span>
             <span class="hinge hinge-right" aria-hidden="true"></span>
-            <div class="deck-plate">
+            <div class="deck-plate" id="deck-plate" inert>
               <div class="deck-brand" aria-hidden="true">Hold Music<span>45 / 33⅓</span></div>
               <div class="platter" id="platter">
                 <button class="deck-disc disc" id="deck-disc" type="button"
@@ -65,7 +67,6 @@
             </div>
           </div>
           <div class="deck-caption">
-            <p id="deck-help" hidden></p>
             <p class="preview-time" id="preview-time" hidden></p>
             <span class="sr-only" id="deck-instructions">Use the motor button and move the needle onto a record to hear it. Press Enter on the needle to lower or lift it.</span>
             <span class="sr-only" id="deck-state" role="status"></span>
@@ -120,6 +121,22 @@
       <button class="quiet secondary" id="offer" type="button" hidden>Try the admin discount</button>
     </div>
   </dialog>
+  <aside class="now-playing" id="now-playing" aria-label="Now playing" hidden>
+    <img class="now-playing-cover" id="now-playing-cover" src="./assets/smooth-jazz-cover.webp" alt="" width="52" height="52">
+    <div class="now-playing-info">
+      <div class="now-playing-meta">
+        <span class="now-playing-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Now playing</span>
+      </div>
+      <strong id="now-playing-title"></strong>
+      <span class="now-playing-kind" id="now-playing-kind"></span>
+    </div>
+    <button class="now-playing-dismiss" id="now-playing-dismiss" type="button" aria-label="Dismiss Now Playing" title="Dismiss Now Playing">×</button>
+    <div class="now-playing-timeline">
+      <progress id="now-playing-progress" aria-label="Playback progress" max="1" value="0"></progress>
+      <span id="now-playing-time"></span>
+    </div>
+  </aside>
   <audio id="player" preload="metadata"></audio>
 </body>
 </html>

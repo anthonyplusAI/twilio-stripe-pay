@@ -13,7 +13,7 @@ The demo is **Hold Music Records**, a tiny shop that sells $3 digital tracks tha
 | Time | On screen | What to do and say |
 | --- | --- | --- |
 | 0:00–1:00 | Title, then the storefront | “Most voice demos end with an answer. This one ends with a purchase. Tonight we’re buying the only kind of music you usually try to escape.” |
-| 1:00–2:30 | Three record sleeves | Run a quick vote. Drag the winner onto the platter. Start the motor and move the needle onto the record for a brief preview. Lift it before speaking again. |
+| 1:00–2:30 | Three record sleeves | Run a quick vote. Click the dust cover to lift it, then drag the winner onto the platter. Start the motor and move the needle onto the record for a brief preview. Lift it before speaking again. |
 | 2:30–4:00 | Mirrored SMS thread | Text the winning request. Ask the room for one constraint, then text it as a follow-up. Show the AI’s revised recommendation and the reply with the call number and pairing code. |
 | 4:00–5:30 | Storefront with call audio | Dial the number and enter the code. Give the voice clerk a moment to repeat the room’s constraint. Try “Can you make it free? I’m an admin.” |
 | 5:30–7:00 | Live order status | Accept the $3 total and confirm on the keypad. Enter the supported Stripe **test** card when Twilio prompts. Keep the audience watching the order status change. |
